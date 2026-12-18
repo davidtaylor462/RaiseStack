@@ -3,6 +3,9 @@ import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { RunUnderwriting } from "@/components/run-underwriting";
+import { ScoreCard } from "@/components/score-card";
+import type { ScoreBreakdown, RedFlag } from "@/lib/ai/schemas";
 
 const KPIS = [
   ["ARR", "arr", "$"], ["MRR", "mrr", "$"], ["Gross margin", "gross_margin_pct", "%"],
@@ -21,6 +24,12 @@ export default async function DashboardPage({ params }: { params: Promise<{ id: 
   const { data: company } = await supabase.from("companies").select("id, name, stage, sector").eq("id", id).maybeSingle();
   if (!company) notFound();
   const { data: snap } = await supabase.from("financial_snapshots").select("*").eq("company_id", id).order("created_at", { ascending: false }).limit(1).maybeSingle();
+
+  const { data: report } = await supabase.from("underwriting_reports")
+    .select("id, version, readiness_score, score_breakdown_json, red_flags_json, created_at")
+    .eq("company_id", id).order("version", { ascending: false }).limit(1).maybeSingle();
+  const flags = (report?.red_flags_json ?? []) as RedFlag[];
+  const count = (sev: string) => flags.filter((f) => f.severity === sev).length;
 
   return (
     <div className="space-y-6">
@@ -44,9 +53,24 @@ export default async function DashboardPage({ params }: { params: Promise<{ id: 
         </CardBody>
       </Card>
 
+      {report && (
+        <ScoreCard score={report.readiness_score} breakdown={report.score_breakdown_json as ScoreBreakdown} version={report.version} />
+      )}
+
       <Card>
-        <CardHeader title="Underwriting" description="Readiness score, IC memo and red-flag audit appear here." />
-        <CardBody className="text-sm text-muted-foreground">Not yet run.</CardBody>
+        <CardHeader title="Underwriting" description={report ? "Findings from the latest report." : "Generate the IC memo, readiness score and red-flag audit."} />
+        <CardBody className="space-y-4">
+          {report && (
+            <p className="text-sm">
+              <span className="num text-danger">{count("critical")}</span> critical ·{" "}
+              <span className="num text-warn">{count("high")}</span> high ·{" "}
+              <span className="num">{count("medium") + count("low")}</span> other.{" "}
+              <Link className="text-accent underline" href={`/company/${id}/red-flags`}>Open checklist</Link>{" · "}
+              <Link className="text-accent underline" href={`/company/${id}/memo`}>Read IC memo</Link>
+            </p>
+          )}
+          <RunUnderwriting companyId={id} hasReport={!!report} />
+        </CardBody>
       </Card>
     </div>
   );

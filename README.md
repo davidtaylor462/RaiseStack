@@ -14,4 +14,7 @@ Signups are always `founder`. Grant `investor` / `admin` manually:
 
 ## Status
 - Phase 1 (foundation, auth, intake): built
-- Phase 2 (AI underwriting engine): next
+- Phase 2 (AI underwriting engine): built (needs `ANTHROPIC_API_KEY` and `SUPABASE_SERVICE_ROLE_KEY`; apply migrations 0001 and 0002)
+- Phase 3 (capital stack & dilution modeler): next
+
+Scoring benchmarks in `src/lib/heuristics/` are placeholders until you replace them.

@@ -40,3 +40,21 @@ body {
 }
 
 .num { font-family: var(--font-plex-mono), monospace; font-variant-numeric: tabular-nums; }
+
+/* IC memo reading view */
+.memo { font-family: var(--font-source-serif), Georgia, serif; font-size: 16px; line-height: 1.65; max-width: 44rem; }
+.memo h1 { font-size: 1.6rem; font-weight: 600; margin: 0 0 1rem; }
+.memo h2 { font-size: 1.15rem; font-weight: 600; margin: 1.75rem 0 0.5rem; padding-bottom: 0.25rem; border-bottom: 1px solid var(--border); }
+.memo p { margin: 0.6rem 0; }
+.memo ul { list-style: disc; padding-left: 1.4rem; margin: 0.6rem 0; }
+.memo ol { list-style: decimal; padding-left: 1.4rem; margin: 0.6rem 0; }
+.memo strong { font-weight: 600; }
+.memo hr { margin: 1.5rem 0; border-color: var(--border); }
+.memo table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 0.8rem 0; }
+.memo th, .memo td { border: 1px solid var(--border); padding: 4px 8px; text-align: left; }
+
+@media print {
+  header, .no-print { display: none !important; }
+  body { background: #fff; }
+  main { max-width: none !important; padding: 0 !important; }
+}

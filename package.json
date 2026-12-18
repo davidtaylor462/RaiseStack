@@ -20,8 +20,11 @@
     "papaparse": "^5.7.2",
     "react": "19.1.0",
     "react-dom": "19.1.0",
+    "react-markdown": "^10.1.0",
     "read-excel-file": "^9.3.29",
     "recharts": "^3.11.3",
+    "remark-gfm": "^4.0.1",
+    "server-only": "^0.0.1",
     "tailwind-merge": "^3.7.3",
     "unpdf": "^3.1.0",
     "zod": "^4.6.7"
