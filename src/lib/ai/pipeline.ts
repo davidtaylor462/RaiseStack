@@ -41,7 +41,7 @@ export async function runUnderwriting(supabase: SupabaseClient, companyId: strin
   const admin = createAdminClient();
 
   const { data: company } = await supabase.from("companies")
-    .select("id, name, sector, business_model, stage").eq("id", companyId).single();
+    .select("id, name, sector, business_model, stage, founder_ownership_pct").eq("id", companyId).single();
   if (!company) throw new Error("Company not found");
 
   const { data: docRows } = await supabase.from("documents")
@@ -119,7 +119,12 @@ export async function runUnderwriting(supabase: SupabaseClient, companyId: strin
     red_flags_json: flags, model_used: `${MODELS.fast}+${MODELS.deep}`,
   }).select("id, version").single();
   if (error) throw error;
-  await admin.from("companies").update({ readiness_score: total }).eq("id", companyId);
+  await admin.from("companies").update({
+    readiness_score: total,
+    // Keep a founder-entered ownership figure; otherwise take the extracted one.
+    ...(ex.facts.founder_ownership_pct != null && ex.facts.founder_ownership_pct > 0 && ex.facts.founder_ownership_pct <= 100 && company.founder_ownership_pct == null
+      ? { founder_ownership_pct: ex.facts.founder_ownership_pct } : {}),
+  }).eq("id", companyId);
 
   return { reportId: report.id, version: report.version, readiness: total };
 }

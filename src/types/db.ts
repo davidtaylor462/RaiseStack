@@ -9,7 +9,7 @@ export interface Profile {
 export interface Company {
   id: string; founder_id: string; name: string; website: string | null;
   sector: string | null; business_model: string | null; stage: string | null;
-  readiness_score: number | null; created_at: string;
+  readiness_score: number | null; founder_ownership_pct: number | null; created_at: string;
 }
 export interface DocumentRow {
   id: string; company_id: string; type: DocumentType; file_url: string;

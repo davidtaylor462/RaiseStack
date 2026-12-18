@@ -48,3 +48,12 @@ export const UnderwritingSchema = z.object({
 export type Underwriting = z.infer<typeof UnderwritingSchema>;
 
 export interface ScoreBreakdown { narrative: number; financials: number; traction: number; data_room: number }
+
+export const CapitalCommentarySchema = z.object({
+  headline: z.string().describe("One sentence: the recommended capital mix and why."),
+  rationale: z.string().describe("2-4 sentences tying the mix to burn, margin, growth and revenue predictability."),
+  why_not: z.array(z.object({ option: z.string(), reason: z.string() })).describe("Why each non-recommended candidate was not chosen."),
+  risks: z.array(z.string()).max(5),
+  sequencing: z.array(z.string()).max(5).describe("Ordered next steps, e.g. what to raise first."),
+});
+export type CapitalCommentary = z.infer<typeof CapitalCommentarySchema>;
