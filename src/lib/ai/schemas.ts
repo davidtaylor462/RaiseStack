@@ -58,6 +58,19 @@ export const CapitalCommentarySchema = z.object({
 });
 export type CapitalCommentary = z.infer<typeof CapitalCommentarySchema>;
 
+export const DebriefSchema = z.object({
+  meeting_score: z.number().min(0).max(100).describe("How ready the founder is for a real meeting, judged on their actual answers."),
+  verdict: z.string().describe("2-3 blunt sentences on how the meeting would have gone."),
+  strengths: z.array(z.string()).max(4),
+  weaknesses: z.array(z.object({
+    topic: z.string(),
+    what_happened: z.string().describe("What the founder said or dodged, referencing the transcript."),
+    better_answer: z.string().describe("A stronger answer the founder could give, using only facts from the data room."),
+  })).max(5),
+  prep_next: z.array(z.string()).max(5).describe("Concrete things to prepare before the real meeting."),
+});
+export type Debrief = z.infer<typeof DebriefSchema>;
+
 export const MatchRerankSchema = z.object({
   matches: z.array(z.object({
     provider_id: z.string(),

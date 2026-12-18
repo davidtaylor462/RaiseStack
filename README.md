@@ -23,6 +23,8 @@ Remove demo data: `delete from capital_providers where is_demo;`
 - Phase 2 (AI underwriting engine): built (needs `ANTHROPIC_API_KEY` and `SUPABASE_SERVICE_ROLE_KEY`; apply migrations 0001 and 0002)
 - Phase 3 (capital stack & dilution modeler): built (apply migration 0003)
 - Phase 4 (provider graph, matching, warm intros): built (apply migration 0004; optionally `supabase/seed.sql` for 24 fictional demo providers)
-- Phase 5 (Partner Meeting simulator): next
+- Phase 5 (Partner Meeting simulator): built (apply migration 0005)
+
+All five roadmap phases are built. Apply migrations 0001-0005 in order.
 
 Scoring benchmarks in `src/lib/heuristics/` are placeholders until you replace them.
