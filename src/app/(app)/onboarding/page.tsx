@@ -1,10 +1,15 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { CompanyForm } from "@/components/intake/company-form";
 
 export default async function OnboardingPage() {
   const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  const { data: me } = user ? await supabase.from("profiles").select("role").eq("id", user.id).single() : { data: null };
+  if (me?.role === "investor") redirect("/investor");
+  if (me?.role === "admin") redirect("/admin");
   const { data: companies } = await supabase
     .from("companies").select("id, name, stage, sector, readiness_score").order("created_at", { ascending: false });
 

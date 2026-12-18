@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
-import { SECTORS, BUSINESS_MODELS, STAGES } from "@/lib/constants";
+import { SECTORS, BUSINESS_MODELS, STAGES, COUNTRIES } from "@/lib/constants";
 
 const schema = z.object({
   name: z.string().trim().min(1, "Company name is required").max(120),
@@ -11,6 +11,7 @@ const schema = z.object({
   sector: z.enum(SECTORS as [string, ...string[]]),
   business_model: z.enum(BUSINESS_MODELS as [string, ...string[]]),
   stage: z.enum(STAGES as [string, ...string[]]),
+  hq_country: z.enum(COUNTRIES as [string, ...string[]]),
 });
 
 export async function createCompany(_: { error?: string } | undefined, form: FormData) {

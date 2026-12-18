@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 
-const TABS = [["dashboard", "Dashboard"], ["memo", "IC Memo"], ["red-flags", "Red flags"], ["capital", "Capital stack"], ["intake", "Intake"]] as const;
+const TABS = [["dashboard", "Dashboard"], ["memo", "IC Memo"], ["red-flags", "Red flags"], ["capital", "Capital stack"], ["matches", "Investors"], ["intake", "Intake"]] as const;
 
 export function CompanyTabs({ id }: { id: string }) {
   const path = usePathname();

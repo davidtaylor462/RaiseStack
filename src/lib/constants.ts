@@ -1,5 +1,6 @@
 export const SECTORS = ["B2B SaaS", "Fintech", "AI / ML", "Healthtech", "Marketplace", "Consumer", "Climate", "Other"];
 export const BUSINESS_MODELS = ["SaaS subscription", "Usage-based", "Marketplace / take rate", "Transactional", "Tech-enabled services", "Hardware", "Other"];
+export const COUNTRIES = ["US", "Canada", "UK", "EU", "Other"];
 export const STAGES = ["Pre-seed", "Seed", "Series A", "Revenue-generating SMB"];
 
 export const DOC_LIMITS = {

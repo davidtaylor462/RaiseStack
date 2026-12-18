@@ -57,3 +57,11 @@ export const CapitalCommentarySchema = z.object({
   sequencing: z.array(z.string()).max(5).describe("Ordered next steps, e.g. what to raise first."),
 });
 export type CapitalCommentary = z.infer<typeof CapitalCommentarySchema>;
+
+export const MatchRerankSchema = z.object({
+  matches: z.array(z.object({
+    provider_id: z.string(),
+    thesis_fit: z.number().min(0).max(100).describe("How well the company fits this provider's stated thesis and portfolio."),
+    rationale: z.string().max(280).describe("Exactly one sentence citing concrete thesis, check-size and conflict facts."),
+  })),
+});
